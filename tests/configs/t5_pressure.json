@@ -1,0 +1,10 @@
+{"block_size": 2,
+ "gpus": [{"memory_bytes": 8}],
+ "models": [{"id": "llama", "embedding_size": 2}],
+ "scheduling_policy": "arrivalOrder",
+ "requests": [
+  {"id": 1, "type": "generative", "model": "llama", "cycle": 0, "prompt": "a b", "scripted_output": "c", "max_output_tokens": 1},
+  {"id": 2, "type": "generative", "model": "llama", "cycle": 0, "prompt": "w x y", "scripted_output": "z", "max_output_tokens": 1},
+  {"id": 3, "type": "generative", "model": "llama", "cycle": 0, "prompt": "k", "scripted_output": "m", "max_output_tokens": 3},
+  {"id": 4, "type": "generative", "model": "llama", "cycle": 1, "prompt": "q", "scripted_output": "", "max_output_tokens": 0}
+ ]}

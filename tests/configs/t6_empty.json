@@ -1,0 +1,1 @@
+{"block_size": 4, "gpus": [{"memory_bytes": 16}], "models": [{"id": "llama", "embedding_size": 2}], "scheduling_policy": "arrivalOrder", "requests": []}

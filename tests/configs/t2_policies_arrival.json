@@ -1,0 +1,11 @@
+{"block_size": 2,
+ "gpus": [{"memory_bytes": 18}],
+ "models": [{"id": "llama", "embedding_size": 2}, {"id": "e5", "embedding_size": 2}],
+ "scheduling_policy": "arrivalOrder",
+ "requests": [
+  {"id": 9, "type": "generative", "model": "llama", "cycle": 0, "prompt": "the cat sat", "scripted_output": "", "max_output_tokens": 0},
+  {"id": 3, "type": "generative", "model": "llama", "cycle": 3, "prompt": "a dog", "scripted_output": "o o o", "max_output_tokens": 3},
+  {"id": 4, "type": "text_embedder", "model": "e5", "cycle": 3, "prompt": "hi"},
+  {"id": 5, "type": "generative", "model": "llama", "cycle": 3, "prompt": "the cat ran", "scripted_output": "o", "max_output_tokens": 1},
+  {"id": 6, "type": "generative", "model": "llama", "cycle": 3, "prompt": "the cat sat down", "scripted_output": "o o o o", "max_output_tokens": 4}
+ ]}

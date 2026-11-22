@@ -24,7 +24,7 @@ bin/SchedulingPolicy.o: src/SchedulingPolicy.cpp include/*.h
 bin/Server.o: src/Server.cpp include/*.h
 	g++ -g -Wall -Weffc++ -std=c++11 -c -Iinclude src/Server.cpp -o bin/Server.o
 
-clean:x
+clean:
 	rm -f bin/*.o bin/server
 
 .PHONY: all clean

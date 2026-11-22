@@ -1,0 +1,10 @@
+{"block_size": 4,
+ "gpus": [{"memory_bytes": 8}, {"memory_bytes": 16}],
+ "models": [{"id": "llama", "embedding_size": 2}, {"id": "e5", "embedding_size": 4}],
+ "scheduling_policy": "arrivalOrder",
+ "requests": [
+  {"id": 1, "type": "generative", "model": "llama", "cycle": 0, "prompt": "one two three four five six seven", "scripted_output": "a b", "max_output_tokens": 2},
+  {"id": 2, "type": "generative", "model": "llama", "cycle": 0, "prompt": "Hello, World!", "scripted_output": "hi there friend", "max_output_tokens": 2},
+  {"id": 3, "type": "text_embedder", "model": "e5", "cycle": 1, "prompt": "alpha beta gamma"},
+  {"id": 4, "type": "text_embedder", "model": "e5", "cycle": 1, "prompt": "!!!"}
+ ]}

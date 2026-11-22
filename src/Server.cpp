@@ -64,14 +64,15 @@ Config Server::readConfig(string configPath) const{
 }
 
 Server::Server(std::string configPath)
-    : gpus(),
-      models(),
-      nonSubmittedRequests(),
-      waitingRequests(),
-      activeRequests(),
-      policy(nullptr),
-      cycle(0),
-      activeGpus() {
+    : cycle(0),
+    activeGpus(),
+    gpus(),
+    models(),
+    nonSubmittedRequests(),
+    waitingRequests(),
+    activeRequests(),
+    policy(nullptr)
+     {
     Config config = readConfig(configPath);
     for (std::size_t i = 0; i < config.gpus.size(); i++) {
         std::size_t blocksNum = config.gpus[i].memoryBytes / config.blockSize;
@@ -312,26 +313,29 @@ activeGpus = other.activeGpus;
 }
 
 Server::Server(const Server& other):
+    cycle(0),
+    activeGpus(),
     gpus(),
     models(),
     nonSubmittedRequests(),
     waitingRequests(),
     activeRequests(),
-    policy(nullptr),
-    cycle(0),
-    activeGpus() {
+    policy(nullptr)
+     {
     copyFrom(other);
 }
 
 Server::Server(Server&& other)
-    : gpus(),
-      models(),
-      nonSubmittedRequests(),
-      waitingRequests(),
-      activeRequests(),
-      policy(other.policy),
-      cycle(other.cycle),
-      activeGpus() {
+    : 
+    cycle(other.cycle),
+    activeGpus(),
+    gpus(),
+    models(),
+    nonSubmittedRequests(),
+    waitingRequests(),
+    activeRequests(),
+    policy(other.policy)
+       {
     gpus.swap(other.gpus);
     models.swap(other.models);
     nonSubmittedRequests.swap(other.nonSubmittedRequests);
